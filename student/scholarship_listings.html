@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Scholarships - Scholarship Portal</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../student/css/scholarship_listings.css" />
+    <!-- <link rel="stylesheet" href="../student/css/dashboard.css"> -->
+    <script src="../student/js/scholarship_listings.js" defer></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../student/student_dashboard.html" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="logo-text">ScholarSeek</span>
+            </a>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fa fa-search search-icon" aria-hidden="true"></i>
+                    <input type="text" class="search-input" placeholder="Search scholarships..." id="mainSearch" />
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="user-profile">
+                    <img src="../student/images/366961282_341056368247970_2926471306171078828_n.jpg" alt="Profile" class="profile-img" />
+                    <span class="user-name">LEO PONCE</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Browse Scholarships</h1>
+            <p class="page-subtitle">
+                Discover opportunities for your education journey
+            </p>
+            <div class="results-count">
+                <i class="fas fa-info-circle"></i>
+                <span id="resultsCount">Showing 150 scholarships</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Filter Button -->
+    <div class="container">
+        <button class="mobile-filter-btn" id="mobileFilterBtn">
+        <i class="fas fa-filter"></i> Filters & Sort
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="filter-sort-section">
+            <!-- Filters Sidebar (Desktop) -->
+            <aside class="filters-sidebar" id="filtersSidebar">
+                <div class="filter-card">
+                    <div class="filter-header">
+                        <h3 class="filter-title">
+                            <i class="fas fa-filter"></i> Filters
+                        </h3>
+                        <button class="clear-filters-btn" id="clearFiltersBtn">
+                Clear All
+              </button>
+                    </div>
+
+                    <!-- Region Filter -->
+                    <div class="filter-group">
+                        <label class="filter-group-label">Region/Location</label>
+                        <select class="filter-select" id="regionFilter">
+                <option value="">All Regions</option>
+                <option value="ncr">NCR</option>
+                <option value="region1">Region I - Ilocos</option>
+                <option value="region2">Region II - Cagayan Valley</option>
+                <option value="region3">Region III - Central Luzon</option>
+                <option value="region4a">Region IV-A - CALABARZON</option>
+                <option value="region4b">Region IV-B - MIMAROPA</option>
+                <option value="region5">Region V - Bicol</option>
+                <option value="region6">Region VI - Western Visayas</option>
+                <option value="region7">Region VII - Central Visayas</option>
+                <option value="region8">Region VIII - Eastern Visayas</option>
+                <option value="region9">Region IX - Zamboanga Peninsula</option>
+                <option value="region10">Region X - Northern Mindanao</option>
+                <option value="region11">Region XI - Davao</option>
+                <option value="region12">Region XII - SOCCSKSARGEN</option>
+                <option value="region13">Region XIII - Caraga</option>
+                <option value="barmm">BARMM</option>
+                <option value="car">CAR</option>
+              </select>
+                    </div>
+
+                    <!-- Educational Level Filter -->
+                    <div class="filter-group">
+                        <label class="filter-group-label">Educational Level</label>
+                        <div class="filter-option">
+                            <input type="checkbox" id="shs" value="shs" />
+                            <label for="shs">Senior High School</label>
+                            <span class="filter-option-count">(25)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="college" value="college" />
+                            <label for="college">Undergraduate/College</label>
+                            <span class="filter-option-count">(89)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="graduate" value="graduate" />
+                            <label for="graduate">Graduate School</label>
+                            <span class="filter-option-count">(18)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="tesda" value="tesda" />
+                            <label for="tesda">Technical-Vocational</label>
+                            <span class="filter-option-count">(18)</span>
+                        </div>
+                    </div>
+
+                    <!-- Scholarship Type Filter -->
+                    <div class="filter-group">
+                        <label class="filter-group-label">Scholarship Type</label>
+                        <div class="filter-option">
+                            <input type="checkbox" id="merit" value="merit" />
+                            <label for="merit">Merit-based</label>
+                            <span class="filter-option-count">(45)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="need" value="need" />
+                            <label for="need">Need-based</label>
+                            <span class="filter-option-count">(67)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="sports" value="sports" />
+                            <label for="sports">Sports</label>
+                            <span class="filter-option-count">(12)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="arts" value="arts" />
+                            <label for="arts">Arts & Culture</label>
+                            <span class="filter-option-count">(8)</span>
+                        </div>
+                    </div>
+
+                    <!-- Coverage Filter -->
+                    <div class="filter-group">
+                        <label class="filter-group-label">Coverage</label>
+                        <div class="filter-option">
+                            <input type="checkbox" id="full" value="full" />
+                            <label for="full">Full Scholarship</label>
+                            <span class="filter-option-count">(42)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="partial" value="partial" />
+                            <label for="partial">Partial Scholarship</label>
+                            <span class="filter-option-count">(78)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="stipend" value="stipend" />
+                            <label for="stipend">With Allowance/Stipend</label>
+                            <span class="filter-option-count">(30)</span>
+                        </div>
+                    </div>
+
+                    <button class="apply-filters-btn" id="applyFiltersBtn">
+              Apply Filters
+            </button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Sort Bar -->
+                <div class="sort-bar">
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" title="Grid View">
+                <i class="fas fa-th"></i>
+              </button>
+                        <button class="view-btn" data-view="list" title="List View">
+                <i class="fas fa-list"></i>
+              </button>
+                    </div>
+
+                    <select class="sort-select" id="sortSelect">
+              <option value="newest">Newest First</option>
+              <option value="deadline-close">Deadline (Closest First)</option>
+              <option value="deadline-far">Deadline (Furthest First)</option>
+              <option value="coverage">Coverage (Highest First)</option>
+              <option value="match">Best Match</option>
+              <option value="az">A-Z (Alphabetical)</option>
+            </select>
+                </div>
+
+                <!-- Active Filters -->
+                <div class="active-filters" id="activeFilters" style="display: none">
+                    <span class="active-filters-label">Active Filters:</span>
+                    <div id="activeFiltersList"></div>
+                </div>
+
+                <!-- Scholarships Grid -->
+                <div class="scholarships-grid" id="scholarshipsGrid">
+                    <!-- Scholarship cards will be dynamically inserted here -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <button class="pagination-btn" id="prevBtn" disabled>
+              <i class="fas fa-chevron-left"></i>
+            </button>
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">4</button>
+                    <button class="pagination-btn">5</button>
+                    <button class="pagination-btn" id="nextBtn">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile Filter Modal -->
+    <!-- Mobile Filter Modal -->
+    <div class="filter-modal" id="filterModal">
+        <div class="filter-modal-content">
+            <div class="filter-modal-header">
+                <h2><i class="fas fa-filter"></i> Filters</h2>
+                <button class="close-modal-btn" id="closeModalBtn">
+            <i class="fas fa-times"></i>
+          </button>
+            </div>
+
+            <!-- Scrollable Body with ALL filter groups -->
+            <div class="filter-modal-body">
+                <!-- Region Filter -->
+                <div class="filter-group">
+                    <label class="filter-group-label">Region/Location</label>
+                    <select class="filter-select" id="regionFilterMobile">
+              <option value="">All Regions</option>
+              <option value="ncr">NCR</option>
+              <option value="region1">Region I - Ilocos</option>
+              <option value="region2">Region II - Cagayan Valley</option>
+              <option value="region3">Region III - Central Luzon</option>
+              <option value="region4a">Region IV-A - CALABARZON</option>
+              <option value="region4b">Region IV-B - MIMAROPA</option>
+              <option value="region5">Region V - Bicol</option>
+              <option value="region6">Region VI - Western Visayas</option>
+              <option value="region7">Region VII - Central Visayas</option>
+              <option value="region8">Region VIII - Eastern Visayas</option>
+              <option value="region9">Region IX - Zamboanga Peninsula</option>
+              <option value="region10">Region X - Northern Mindanao</option>
+              <option value="region11">Region XI - Davao</option>
+              <option value="region12">Region XII - SOCCSKSARGEN</option>
+              <option value="region13">Region XIII - Caraga</option>
+              <option value="barmm">BARMM</option>
+              <option value="car">CAR</option>
+            </select>
+                </div>
+
+                <!-- Educational Level Filter -->
+                <div class="filter-group">
+                    <label class="filter-group-label">Educational Level</label>
+                    <div class="filter-option">
+                        <input type="checkbox" id="shsMobile" value="shs" />
+                        <label for="shsMobile">Senior High School</label>
+                        <span class="filter-option-count">(25)</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="collegeMobile" value="college" />
+                        <label for="collegeMobile">Undergraduate/College</label>
+                        <span class="filter-option-count">(89)</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="graduateMobile" value="graduate" />
+                        <label for="graduateMobile">Graduate School</label>
+                        <span class="filter-option-count">(18)</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="tesdaMobile" value="tesda" />
+                        <label for="tesdaMobile">Technical-Vocational</label>
+                        <span class="filter-option-count">(18)</span>
+                    </div>
+                </div>
+
+                <!-- Scholarship Type Filter -->
+                <div class="filter-group">
+                    <label class="filter-group-label">Scholarship Type</label>
+                    <div class="filter-option">
+                        <input type="checkbox" id="meritMobile" value="merit" />
+                        <label for="meritMobile">Merit-based</label>
+                        <span class="filter-option-count">(45)</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="needMobile" value="need" />
+                        <label for="needMobile">Need-based</label>
+                        <span class="filter-option-count">(67)</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="sportsMobile" value="sports" />
+                        <label for="sportsMobile">Sports</label>
+                        <span class="filter-option-count">(12)</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="artsMobile" value="arts" />
+                        <label for="artsMobile">Arts & Culture</label>
+                        <span class="filter-option-count">(8)</span>
+                    </div>
+                </div>
+
+                <!-- Coverage Filter -->
+                <div class="filter-group">
+                    <label class="filter-group-label">Coverage</label>
+                    <div class="filter-option">
+                        <input type="checkbox" id="fullMobile" value="full" />
+                        <label for="fullMobile">Full Scholarship</label>
+                        <span class="filter-option-count">(42)</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="partialMobile" value="partial" />
+                        <label for="partialMobile">Partial Scholarship</label>
+                        <span class="filter-option-count">(78)</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="stipendMobile" value="stipend" />
+                        <label for="stipendMobile">With Allowance/Stipend</label>
+                        <span class="filter-option-count">(30)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fixed Footer -->
+            <div class="filter-modal-footer">
+                <button class="clear-modal-filters-btn" id="clearModalFiltersBtn">
+            Clear All
+          </button>
+                <button class="apply-modal-filters-btn" id="applyModalFiltersBtn">
+            Apply Filters
+          </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <a href="../student/student_dashboard.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../student/scholarship_listings.html" class="nav-item active">
+            <i class="fas fa-search"></i>
+            <span>Browse</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-bookmark"></i>
+            <span>Saved</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-file-alt"></i>
+            <span>Applications</span>
+        </a>
+
+    </nav>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span class="toast-message" id="toastMessage">Scholarship saved!</span>
+        </div>
+        <button class="toast-close" id="toastClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+</body>
+
+</html>

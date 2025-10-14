@@ -1,0 +1,439 @@
+/* ===========================
+   Multi-step Registration Styles
+   Extends auth.css for comprehensive registration flow
+   =========================== */
+
+/* Step Progress Indicator */
+.steps {
+  margin: 0 0 1.5rem 0;
+}
+
+.steps-list {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0;
+}
+
+.step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  background: var(--sdg4-light);
+  border: 2px solid var(--border);
+  transition: all 0.25s ease;
+}
+
+.step-dot.active {
+  background: var(--sdg4-primary);
+  color: var(--white);
+  border-color: var(--sdg4-primary);
+  box-shadow: 0 4px 12px rgba(197, 25, 45, 0.25);
+  transform: scale(1.1);
+}
+
+.step-dot.completed {
+  background: var(--sdg4-dark);
+  color: var(--white);
+  border-color: var(--sdg4-dark);
+}
+
+/* Step Content Animation */
+.step {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Step Titles and Subtitles */
+.step-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sdg4-primary);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.step-subtitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 1.5rem 0 1rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--sdg4-light);
+}
+
+/* Button Row */
+.btn-row {
+  display:block;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.btn-secondary {
+  flex: 1;
+  padding: 1rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: var(--white);
+  border: 2px solid var(--sdg4-primary);
+  color: var(--sdg4-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-secondary:hover {
+  background: var(--sdg4-bg);
+  box-shadow: 0 4px 12px rgba(197, 25, 45, 0.18);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(197, 25, 45, 0.15);
+}
+
+/* Extended Form Elements */
+.form-group input[type="date"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.9rem 0.95rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.25s ease;
+  background-color: var(--white);
+  resize: vertical;
+}
+
+.form-group input[type="date"]:hover,
+.form-group input[type="tel"]:hover,
+.form-group input[type="number"]:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  border-color: var(--accent);
+}
+
+.form-group input[type="date"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group input[type="number"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--sdg4-primary);
+  box-shadow: 0 0 0 4px rgba(197, 25, 45, 0.12);
+  background-color: var(--white);
+}
+
+/* Disabled state for dependent dropdowns */
+.form-group select:disabled {
+  background-color: #f9fafb;
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+  border-color: #d1d5db;
+}
+
+/* Textarea specific styling */
+.form-group textarea {
+  min-height: 80px;
+  line-height: 1.5;
+  font-family: inherit;
+}
+
+/* Fieldset and Legend styling */
+fieldset {
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+  background-color: rgba(197, 25, 45, 0.02);
+}
+
+fieldset legend {
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 0 0.5rem;
+  font-size: 0.95rem;
+  background-color: var(--white);
+}
+
+/* Checkbox groups within fieldsets */
+fieldset .checkbox-group {
+  margin: 0.75rem 0;
+}
+
+fieldset .form-group {
+  margin-bottom: 0.75rem;
+}
+
+/* Enhanced checkbox styling */
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--sdg4-primary);
+  flex-shrink: 0;
+}
+
+.checkbox-group label {
+  margin-bottom: 0;
+  cursor: pointer;
+  font-weight: 500;
+  line-height: 1.4;
+  flex: 1;
+}
+
+/* Form row for side-by-side fields */
+.form-row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+/* Password strength indicator */
+.password-strength-0 { color: #dc2626; } /* Very weak - red */
+.password-strength-1 { color: #ea580c; } /* Weak - orange */
+.password-strength-2 { color: #d97706; } /* Fair - amber */
+.password-strength-3 { color: #65a30d; } /* Good - lime */
+.password-strength-4 { color: #16a34a; } /* Strong - green */
+.password-strength-5 { color: #059669; } /* Very strong - emerald */
+
+/* Utility classes */
+.muted {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin-top: 0.25rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Error message enhancements */
+.error-message {
+  display: block;
+  color: var(--sdg4-primary);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  min-height: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Required field indicator */
+label::after {
+  content: "";
+}
+
+label:has(+ input[required])::after,
+label:has(+ select[required])::after,
+label:has(+ textarea[required])::after {
+  content: " *";
+  color: var(--sdg4-primary);
+  font-weight: 700;
+}
+
+/* Focus management for better accessibility */
+.form-group:focus-within label {
+  color: var(--sdg4-primary);
+}
+
+/* Loading state for form submission */
+.form-loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.form-loading .btn-primary::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mobile-first responsive adjustments */
+@media (max-width: 480px) {
+  .step-title {
+    font-size: 1.25rem;
+  }
+  
+  .step-subtitle {
+    font-size: 1rem;
+  }
+  
+  .btn-row {
+    flex-direction: column;
+  }
+  
+  .btn-secondary,
+  .btn-primary {
+    width: 100%;
+  }
+  
+  .steps-list {
+    gap: 0.25rem;
+  }
+  
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+  
+  fieldset {
+    padding: 0.75rem;
+  }
+  
+  .checkbox-group {
+    gap: 0.5rem;
+  }
+  
+  .form-group {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 481px) and (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .form-row .form-group:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Larger screens - optimize layout */
+@media (min-width: 769px) {
+  .auth-container {
+    max-width: 600px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .form-row.three-cols {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  
+  .form-row .form-group {
+    margin-bottom: 1.25rem;
+  }
+  
+  .btn-row {
+    justify-content: flex-end;
+  }
+  
+  .btn-secondary,
+  .btn-primary {
+    flex: 0 0 auto;
+    min-width: 120px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .step-dot {
+    border-width: 3px;
+  }
+  
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border-width: 3px;
+  }
+  
+  .error-message {
+    font-weight: 700;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    animation: none;
+  }
+  
+  .step-dot {
+    transition: none;
+  }
+  
+  .btn-secondary:hover,
+  .btn-primary:hover {
+    transform: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .steps,
+  .btn-row {
+    display: none;
+  }
+  
+  .step[hidden] {
+    display: block !important;
+  }
+  
+  .step {
+    page-break-inside: avoid;
+  }
+  
+  .step-title {
+    page-break-after: avoid;
+  }
+}
