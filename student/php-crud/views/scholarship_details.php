@@ -5,34 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOST Scholarship Details - ScholarSeek</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../student/css/scholarship_details.css">
+    <link rel="stylesheet" href="/../ScholarSeek/student/css/scholarship_details.css">
     <script src="../student/js/scholarship_details.js" defer></script>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-container">
-            <a href="#" class="logo">
-                <i class="fas fa-graduation-cap"></i>
-                <span class="logo-text">ScholarSeek</span>
-            </a>
-            <a href="../student/scholarship_listings.html" class="back-btn">
-                <i class="fas fa-arrow-left"></i>
-                Back To Listings
-            </a>
-            <div class="user-profile">
-                <img src="../student/images/366961282_341056368247970_2926471306171078828_n.jpg" alt="Profile" class="profile-img">
-                <span class="user-name">LEO PONCE</span>
-            </div>
-        </div>
-    </header>
 
     <!-- Hero Section -->
     <section class="hero-section">
         <div class="container">
             <div class="hero-content">
                 <div class="hero-top">
-                    <img src="../student/images/240-2408342_science-and-technology-essays-academic-papers-writing-transparent-dost-logo-removebg-preview.png" alt="DOST Logo" class="institution-logo">
+                    <img src="../views/images/240-2408342_science-and-technology-essays-academic-papers-writing-transparent-dost-logo-removebg-preview.png" alt="DOST Logo" class="institution-logo">
                     <div class="hero-info">
                         <h1 class="scholarship-title">DOST Science & Technology Scholarship</h1>
                         <p class="institution-name">Department of Science and Technology</p>

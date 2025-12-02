@@ -43,12 +43,12 @@
     </style>
     </head>
     <body class="bg-gray-50 font-sans">
-        <!-- Header -->
+         <!-- Header -->
         <header class="bg-white shadow-sm sticky top-0 z-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16">
                     <!-- Logo -->
-                    <a href="../student/student_dashboard.html"
+                    <a href="../views/student_dashboard.html"
                         class="flex items-center space-x-2 text-primary-600 hover:text-primary-700 transition-colors">
                         <i class="fas fa-graduation-cap text-2xl"></i>
                         <span
@@ -71,7 +71,7 @@
                     <!-- User Profile -->
                     <div class="flex items-center space-x-3">
                         <img
-                            src="../student/images/366961282_341056368247970_2926471306171078828_n.jpg"
+                            src="../views/images/366961282_341056368247970_2926471306171078828_n.jpg"
                             alt="Profile"
                             class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-100">
                         <span
@@ -93,7 +93,6 @@
                 </div>
             </div>
         </header>
-
         <!-- Main Content -->
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-8">
             <!-- Welcome Section -->
@@ -209,7 +208,7 @@
                                 class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                                 <div class="flex items-start space-x-4 flex-1">
                                     <img
-                                        src="../student/images/240-2408342_science-and-technology-essays-academic-papers-writing-transparent-dost-logo-removebg-preview.png"
+                                        src="../views/images/240-2408342_science-and-technology-essays-academic-papers-writing-transparent-dost-logo-removebg-preview.png"
                                         alt="DOST"
                                         class="w-14 h-14 object-contain flex-shrink-0">
                                     <div class="flex-1 min-w-0">
@@ -244,7 +243,7 @@
                                 class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                                 <div class="flex items-start space-x-4 flex-1">
                                     <img
-                                        src="../student/images/Commission_on_Higher_Education_(CHEd).svg.png"
+                                        src="../views/images/Commission_on_Higher_Education_(CHEd).svg.png"
                                         alt="CHED"
                                         class="w-14 h-14 object-contain flex-shrink-0">
                                     <div class="flex-1 min-w-0">
@@ -277,7 +276,7 @@
                             <div
                                 class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                                 <div class="flex items-start space-x-4 flex-1">
-                                    <img src="../student/images/UP-Seal.png"
+                                    <img src="../views/images/UP-Seal.png"
                                         alt="UP"
                                         class="w-14 h-14 object-contain flex-shrink-0">
                                     <div class="flex-1 min-w-0">
@@ -336,7 +335,7 @@
                                 <div
                                     class="flex items-start justify-between mb-4">
                                     <img
-                                        src="../student/images/240-2408342_science-and-technology-essays-academic-papers-writing-transparent-dost-logo-removebg-preview.png"
+                                        src="../views/images/240-2408342_science-and-technology-essays-academic-papers-writing-transparent-dost-logo-removebg-preview.png"
                                         alt="DOST"
                                         class="w-16 h-16 object-contain">
                                     <button onclick="toggleSave(this)"
@@ -397,7 +396,7 @@
                                 <div
                                     class="flex items-start justify-between mb-4">
                                     <img
-                                        src="../student/images/Commission_on_Higher_Education_(CHEd).svg.png"
+                                        src="../views/images/Commission_on_Higher_Education_(CHEd).svg.png"
                                         alt="CHED"
                                         class="w-16 h-16 object-contain">
                                     <button onclick="toggleSave(this)"
@@ -457,7 +456,7 @@
                                 <div
                                     class="flex items-start justify-between mb-4">
                                     <img
-                                        src="../student/images/SM_Supermalls_logo_2022.svg.png"
+                                        src="../views/images/SM_Supermalls_logo_2022.svg.png"
                                         alt="SM Foundation"
                                         class="w-16 h-16 object-contain">
                                     <button onclick="toggleSave(this)"
@@ -518,7 +517,7 @@
                                 <div
                                     class="flex items-start justify-between mb-4">
                                     <img
-                                        src="../student/images/download-removebg-preview.png"
+                                        src="../views/images/download-removebg-preview.png"
                                         alt="Ayala Foundation"
                                         class="w-16 h-16 object-contain">
                                     <button onclick="toggleSave(this)"
@@ -673,33 +672,7 @@
             </section>
         </main>
 
-        <!-- Bottom Navigation (Mobile) -->
-        <nav
-            class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 lg:hidden z-50">
-            <div class="grid grid-cols-4 h-16">
-                <a href="../student/student_dashboard.html"
-                    class="flex flex-col items-center justify-center text-gray-600 hover:text-primary-600 transition-colors">
-                    <i class="fas fa-home text-xl mb-1"></i>
-                    <span class="text-xs font-medium">Dashboard</span>
-                </a>
-                <a href="../student/scholarship_listings.html"
-                    class="flex flex-col items-center justify-center text-primary-600 border-t-2 border-primary-600 transition-colors">
-                    <i class="fas fa-search text-xl mb-1"></i>
-                    <span class="text-xs font-medium">Browse</span>
-                </a>
-                <a href="#"
-                    class="flex flex-col items-center justify-center text-gray-600 hover:text-primary-600 transition-colors">
-                    <i class="fas fa-bookmark text-xl mb-1"></i>
-                    <span class="text-xs font-medium">Saved</span>
-                </a>
-                <a href="#"
-                    class="flex flex-col items-center justify-center text-gray-600 hover:text-primary-600 transition-colors">
-                    <i class="fas fa-file-alt text-xl mb-1"></i>
-                    <span class="text-xs font-medium">Applications</span>
-                </a>
-            </div>
-        </nav>
-
+        
         <!-- Toast Notification -->
         <div id="toast"
             class="fixed bottom-20 lg:bottom-6 right-4 bg-white rounded-lg shadow-xl border border-gray-200 p-4 transform translate-x-[400px] transition-transform duration-300 max-w-sm z-50">
